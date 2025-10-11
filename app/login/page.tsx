@@ -9,7 +9,8 @@ import {
   sendPasswordResetEmail,
   sendEmailVerification 
 } from 'firebase/auth';
-import { auth, googleProvider } from '@/lib/firebase';
+import { auth, googleProvider, db } from '@/lib/firebase';
+import { doc, getDoc, setDoc } from 'firebase/firestore';
 
 const LoginPage: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -110,8 +111,21 @@ const LoginPage: React.FC = () => {
   const handleGoogleLogin = async () => {
     setLoading(true);
     try {
-      await signInWithPopup(auth, googleProvider);
-  router.push('/');
+      const result = await signInWithPopup(auth, googleProvider);
+      if (result.user) {
+        // Check if user doc exists
+        const userRef = doc(db, 'users', result.user.uid);
+        const userSnap = await getDoc(userRef);
+        if (!userSnap.exists()) {
+          await setDoc(userRef, {
+            tokens: 10,
+            email: result.user.email,
+            name: result.user.displayName,
+            createdAt: Date.now(),
+          });
+        }
+      }
+      router.push('/');
     } catch (error: any) {
       console.error('Google login error:', error);
       setErrors({ general: error.message || 'Failed to log in with Google' });

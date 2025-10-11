@@ -9,7 +9,8 @@ import {
   sendEmailVerification,
   updateProfile 
 } from 'firebase/auth';
-import { auth, googleProvider } from '@/lib/firebase';
+import { auth, googleProvider, db } from '@/lib/firebase';
+import { doc, setDoc } from 'firebase/firestore';
 
 const SignUpPage: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -84,6 +85,14 @@ const SignUpPage: React.FC = () => {
         displayName: formData.name
       });
 
+      // Save initial tokens to Firestore
+      await setDoc(doc(db, 'users', userCredential.user.uid), {
+        tokens: 10,
+        email: formData.email,
+        name: formData.name,
+        createdAt: Date.now(),
+      });
+
       // Send email verification
       await sendEmailVerification(userCredential.user);
       setVerificationSent(true);
@@ -99,8 +108,17 @@ const SignUpPage: React.FC = () => {
   const handleGoogleSignUp = async () => {
     setLoading(true);
     try {
-      await signInWithPopup(auth, googleProvider);
-    router.push('/');
+      const result = await signInWithPopup(auth, googleProvider);
+      // Save initial tokens to Firestore if new user
+      if (result.user) {
+        await setDoc(doc(db, 'users', result.user.uid), {
+          tokens: 10,
+          email: result.user.email,
+          name: result.user.displayName,
+          createdAt: Date.now(),
+        }, { merge: true });
+      }
+      router.push('/');
     } catch (error: any) {
       console.error('Google sign up error:', error);
       setErrors({ general: error.message || 'Failed to sign up with Google' });

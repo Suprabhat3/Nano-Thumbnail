@@ -1,10 +1,18 @@
 "use client"
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useTokenStore } from '../hooks/useTokenStore';
 import Link from 'next/link';
 
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const { currentUser, logout } = require('../contexts/AuthContext').useAuth();
+  const { tokens, fetchTokens } = useTokenStore();
+
+  useEffect(() => {
+    if (currentUser?.uid) {
+      fetchTokens(currentUser.uid);
+    }
+  }, [currentUser]);
 
   return (
   <nav className="absolute top-0 left-0 w-full z-10 bg-transparent">
@@ -13,28 +21,31 @@ const Navbar: React.FC = () => {
         <Link href="/" className="flex items-center space-x-2">
             {/* Replace with your actual logo component or image */}
             <span className="text-white text-2xl font-bold h-10 w-10 "><img src="favicon.ico" alt="" /></span>
-            <span className="text-white text-2xl font-bold">Nano Thumbnail</span>
+            <span className="text-white text-2xl font-bold">Nano Image</span>
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex space-x-6">
+        {/* <div className="hidden md:flex space-x-6">
           <NavLink href="/discover">Discover</NavLink>
           <NavLink href="/templates">Templates</NavLink>
           <NavLink href="/pricing">Pricing</NavLink>
           <NavLink href="/changelog">Changelog</NavLink>
           <NavLink href="/blog">Blog</NavLink>
           <NavLink href="/docs">Docs</NavLink>
-        </div>
+        </div> */}
 
         {/* Auth Buttons or Logout */}
         <div className="hidden md:flex items-center space-x-4">
           {currentUser ? (
-            <button
-              onClick={logout}
-              className="bg-white text-black px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-200 transition-colors"
-            >
-              Logout
-            </button>
+            <>
+              <span className="text-white bg-gradient-to-r from-pink-500 to-red-500 hover:from-pink-500 hover:to-red-600 px-2 py-2 rounded-md text-sm font-semibold mr-2">Tokens: {tokens}🪙</span>
+              <button
+                onClick={logout}
+                className="bg-white text-black px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-200 transition-colors cursor-pointer"
+              >
+                Logout
+              </button>
+            </>
           ) : (
             <>
               <Link href="/login" className="text-white text-sm">
@@ -79,21 +90,24 @@ const Navbar: React.FC = () => {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden bg-gray-900 bg-opacity-95 py-4">
+        <div className="md:hidden bg-blue-300/10  py-4">
           <div className="flex flex-col items-center space-y-4">
-            <NavLink href="/discover">Discover</NavLink>
+            {/* <NavLink href="/discover">Discover</NavLink>
             <NavLink href="/templates">Templates</NavLink>
             <NavLink href="/pricing">Pricing</NavLink>
             <NavLink href="/changelog">Changelog</NavLink>
             <NavLink href="/blog">Blog</NavLink>
-            <NavLink href="/docs">Docs</NavLink>
+            <NavLink href="/docs">Docs</NavLink> */}
             {currentUser ? (
-              <button
-                onClick={() => { setIsOpen(false); logout(); }}
-                className="bg-white text-black px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-200 transition-colors"
-              >
-                Logout
-              </button>
+              <>
+                <span className="text-white bg-gradient-to-r from-pink-500 to-red-500 hover:from-pink-500 hover:to-red-600 px-2 py-2 rounded-md text-sm font-semibold">Tokens: {tokens}🪙</span>
+                <button
+                  onClick={() => { setIsOpen(false); logout(); }}
+                  className="bg-white text-black px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-200 transition-colors"
+                >
+                  Logout
+                </button>
+              </>
             ) : (
               <>
                 <Link href="/login" className="text-white text-sm">

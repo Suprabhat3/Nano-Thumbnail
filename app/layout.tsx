@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Nano Thumbnail",
-  description: "Create Stunning Thumbnails in Seconds, Upload your image and describe your vision to create the perfect thumbnail",
+  title: "Nano Image - AI-Powered Image Generation",
+  description: "Create Stunning Image in Seconds, Upload your image and describe your vision to create the perfect Image",
 };
 
 export default function RootLayout({

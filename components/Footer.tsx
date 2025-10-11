@@ -10,10 +10,10 @@ const Footer: React.FC = () => {
         <div className="col-span-1 md:col-span-2">
           <Link href="/" className="flex items-center space-x-2 mb-4">
             <span className="text-white text-2xl font-bold h-10 w-10 "><img src="/favicon.ico" alt="Nano Thumbnail Logo" /></span>
-            <span className="text-white text-2xl font-bold">Nano Thumbnail</span>
+            <span className="text-white text-2xl font-bold">Nano Image</span>
           </Link>
           <p className="text-sm">
-            Upload your image and describe your vision to create the perfect thumbnail
+            Upload your image and describe your vision and apply any desired effects. Let AI create stunning images for you.
           </p>
           {/* Social Icons using <img> tags */}
           <div className="flex items-center space-x-4 mt-4">
@@ -52,24 +52,22 @@ const Footer: React.FC = () => {
             <FooterLink href="/features">Features</FooterLink>
             <FooterLink href="/templates">Templates</FooterLink>
             <FooterLink href="/pricing">Pricing</FooterLink>
-            <FooterLink href="/changelog">Changelog</FooterLink>
           </ul>
         </div>
-
         {/* Legal */}
         <div>
           <h4 className="text-white font-semibold mb-4">Legal</h4>
           <ul>
             <FooterLink href="/terms">Terms of Service</FooterLink>
             <FooterLink href="/privacy">Privacy Policy</FooterLink>
-            <FooterLink href="/cookies">Cookie Policy</FooterLink>
+            {/* <FooterLink href="/cookies">Cookie Policy</FooterLink> */}
           </ul>
         </div>
       </div>
-
-      <div className="container mx-auto px-4 border-t border-gray-800 mt-8 pt-8 text-center text-sm">
-        <p>&copy; {new Date().getFullYear()} Nano Thumbnail. All rights reserved.</p>
-      </div>
+    <div className="container mx-auto px-4 border-t border-gray-800 mt-8 pt-8 flex justify-between text-sm">
+      <p>&copy; {new Date().getFullYear()} Nano Image. Independent & Bootstrapped.</p>
+      <p>&copy; {new Date().getFullYear()} Nano Image. All rights reserved.</p>
+    </div>
     </footer>
   );
 };

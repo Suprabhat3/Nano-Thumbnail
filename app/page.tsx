@@ -2,9 +2,11 @@
 import Navbar from '../components/Navbar';
 import HeroSection from '@/components/Hero';
 import ProjectsSection from '@/components/History';
-import TemplateManager from './template/page';
+import TemplateManager from './history/page';
 import Footer from '@/components/Footer';
 import TopResultsSlider from '@/components/Slider';
+import ImageEditOptions from '@/components/EditImage';
+import SupportMyWork from '@/components/Support';
 
 const HomePage: React.FC = () => {
   return (
@@ -15,18 +17,18 @@ const HomePage: React.FC = () => {
       <div
         className="absolute inset-0 z-0"
         style={{
-          background: "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 80, 120, 0.25), transparent 70%), #000000",
+          background: "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 140, 0, 0.15), rgba(147, 0, 255, 0.15) 50%, transparent 70%), #000000"
         }}
       />
-      {/* Your Content/Components, wrapped to stack above the background */}
       <div className="relative z-10 flex flex-col min-h-screen">
         <div className="sticky top-0 z-50">
           <Navbar />
         </div>
         <main className="flex-grow">
           <HeroSection />
-          {/* <TemplateManager /> */}
+          <ImageEditOptions />
           <TopResultsSlider />
+          <SupportMyWork />
         </main>
         <Footer />
       </div>
