@@ -6,12 +6,8 @@ import {
   Part,
 } from '@google/generative-ai';
 
-// Initialize the Google AI client with the API key
 const genAI = new GoogleGenerativeAI(process.env.GOOGLE_API_KEY || '');
 
-/**
- * Helper function to extract the MIME type and pure Base64 data from a data URL.
- */
 function parseBase64Image(base64String: string) {
   const matches = base64String.match(/^data:(.+);base64,(.+)$/);
   if (!matches || matches.length !== 3) {
@@ -24,7 +20,6 @@ function parseBase64Image(base64String: string) {
 }
 
 export async function POST(request: Request) {
-  // Check if API key is configured
   if (!process.env.GOOGLE_API_KEY) {
     return NextResponse.json(
       { error: 'Server configuration error: Google AI API key not found.' },
@@ -77,34 +72,8 @@ export async function POST(request: Request) {
         },
       ],
     });
-
-    // Enhanced prompt for better passport photo generation
     const prompt = `
-      Transform this image into a professional passport-sized photograph following these specifications:
-      
-      COMPOSITION:
-      - Center the subject's face perfectly in the frame
-      - Crop to show head and upper shoulders only
-      - Ensure the face takes up 70-80% of the image height
-      - Position the eyes at approximately 60% from the bottom of the frame
-      - Leave appropriate space above the head (about 10-15% of image height)
-      
-      BACKGROUND:
-      - Replace the entire background with a solid, uniform color (white, light gray, or light blue)
-      - Remove all background elements, patterns, or shadows
-      - Create a clean, professional backdrop
-      - Ensure the background is completely flat and uniform
-      
-      LIGHTING & QUALITY:
-      - Apply even, neutral lighting across the face
-      - Eliminate shadows on the face and background
-      - Ensure clear, sharp focus on facial features
-      - Maintain natural skin tones
-      - No harsh highlights or dark shadows
-      
-      OUTPUT REQUIREMENTS:
-      - Professional quality suitable for official passport/ID documents
-      - High detail and sharp focus
+Create a professional passport-size photo from the provided image. The output should show the full face, neck, and upper shoulders, centered and clearly visible. Use a plain light background (preferably white or light gray). Maintain natural skin tones, neutral facial expression, and good lighting—no harsh shadows or color tints. Adjust brightness and contrast for clarity and even tone. Remove unnecessary background elements, accessories (like hats or sunglasses), and ensure no filters or effects are applied. The final output should look official, high-resolution, and ready for ID/passport submission.
     `;
 
     // Generate the processed image with 3:4 aspect ratio

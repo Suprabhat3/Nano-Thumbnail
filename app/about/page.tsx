@@ -31,7 +31,7 @@ const AboutPage: React.FC = () => {
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-8 text-center leading-tight tracking-tight">
                 About{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-red-500">
-                  Nano Thumbnail
+                  Nano Image
                 </span>
               </h1>
 
@@ -41,9 +41,9 @@ const AboutPage: React.FC = () => {
                 <div className="bg-black bg-opacity-70 backdrop-blur-sm rounded-2xl p-8 shadow-2xl border border-gray-700">
                   <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Our Mission</h2>
                   <p className="text-lg text-gray-300 leading-relaxed">
-                    We believe that creating eye-catching thumbnails shouldn't require hours of design work or expensive software. 
-                    Nano Thumbnail empowers creators, marketers, and businesses to generate professional-quality thumbnails in seconds, 
-                    not hours. Our AI-powered platform combines cutting-edge technology with intuitive design to make thumbnail 
+                    We believe that creating eye-catching Images shouldn't require hours of design work or expensive software. 
+                    Nano Image empowers creators, marketers, and businesses to generate professional-quality Images in seconds, 
+                    not hours. Our AI-powered platform combines cutting-edge technology with intuitive design to make Images 
                     creation accessible to everyone.
                   </p>
                 </div>
@@ -59,7 +59,7 @@ const AboutPage: React.FC = () => {
                       </h3>
                       <p className="text-gray-300">
                         Upload your images and describe your vision. Our AI understands your requirements and generates 
-                        stunning thumbnails that capture attention and drive engagement.
+                        stunning Images that capture attention and drive engagement.
                       </p>
                     </div>
                     <div>
@@ -78,7 +78,7 @@ const AboutPage: React.FC = () => {
                         Multiple Formats
                       </h3>
                       <p className="text-gray-300">
-                        Generate thumbnails in various aspect ratios optimized for different platforms - from YouTube's 16:9 
+                        Generate Images in various aspect ratios optimized for different platforms - from YouTube's 16:9 
                         to Instagram's square format and everything in between.
                       </p>
                     </div>
@@ -88,7 +88,7 @@ const AboutPage: React.FC = () => {
                         Instant Results
                       </h3>
                       <p className="text-gray-300">
-                        No more waiting for hours or days. Get professional-quality thumbnails in seconds and iterate 
+                        No more waiting for hours or days. Get professional-quality Images in seconds and iterate 
                         quickly to find the perfect design for your content.
                       </p>
                     </div>
@@ -99,14 +99,14 @@ const AboutPage: React.FC = () => {
                 <div className="bg-black bg-opacity-70 backdrop-blur-sm rounded-2xl p-8 shadow-2xl border border-gray-700">
                   <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Our Story</h2>
                   <p className="text-lg text-gray-300 leading-relaxed mb-4">
-                    Nano Thumbnail was born from the frustration of spending countless hours creating thumbnails that 
+                    Nano Image was born from the frustration of spending countless hours creating Images that 
                     should take minutes. As content creators ourselves, we understood the pain of balancing creativity 
                     with efficiency, especially when deadlines are tight and ideas are flowing.
                   </p>
                   <p className="text-lg text-gray-300 leading-relaxed">
                     We combined our passion for design with the latest advances in artificial intelligence to create 
                     a tool that doesn't just save time—it enhances creativity. Today, thousands of creators use 
-                    Nano Thumbnail to bring their visions to life, faster than ever before.
+                    Nano Image to bring their visions to life, faster than ever before.
                   </p>
                 </div>
 
