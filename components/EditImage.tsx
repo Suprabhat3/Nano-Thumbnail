@@ -15,20 +15,27 @@ const options = [
   },
   {
     id: 2,
+    title: 'Display Picture',
+    description: 'Create professional display pictures for social media and profiles',
+    route: '/chat?mode=dp', // Add mode parameter
+    imageUrl: '/dp.png',
+  },
+  {
+    id: 3,
     title: 'Anime Style Image',
     description: 'Transform your photos into beautiful anime art style',
     route: '/chat?mode=anime', // Add mode parameter
     imageUrl: '/anime.png',
   },
   {
-    id: 3,
+    id: 4,
     title: 'Add Two Photo Together',
     description: 'Merge and combine two photos seamlessly into one',
     route: '/chat?mode=merge', // Add mode parameter
     imageUrl: '/merge.png',
   },
   {
-    id: 4,
+    id: 5,
     title: 'Style My Image',
     description: 'Apply artistic styles and filters to transform your images',
     route: '/chat?mode=style', // Add mode parameter

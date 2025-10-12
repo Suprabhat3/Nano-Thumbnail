@@ -12,6 +12,7 @@ export default function TopResultsSlider({ images, autoPlayInterval = 5000 }: Pr
     "/style.png",
     "/anime.png",
     "/merge.png",
+    "/dp.png",
   ];
   const slides = images && images.length > 0 ? images : defaultImages;
 

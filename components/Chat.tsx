@@ -1,12 +1,12 @@
 'use client';
 
 import React, { useState, ChangeEvent, useEffect } from 'react';
-import { Download, Loader, AlertCircle, Upload, Sparkles, CheckCircle, Camera, Palette, Layers } from 'lucide-react';
+import { Download, Loader, AlertCircle, Upload, Sparkles, CheckCircle, Camera, Palette, Layers, User } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import { auth } from '../lib/firebase'; 
 import { useTokenStore } from '../hooks/useTokenStore';
 
-type EditMode = 'passport' | 'anime' | 'merge' | 'style';
+type EditMode = 'passport' | 'anime' | 'merge' | 'style' | 'dp';
 
 const toBase64 = (file: File): Promise<string> => {
   return new Promise((resolve, reject) => {
@@ -44,6 +44,14 @@ export default function UnifiedImageEditor() {
       icon: Camera,
       color: 'from-pink-500 to-rose-600',
       apiEndpoint: '/api/passport',
+    },
+        {
+      id: 'dp' as EditMode,
+      title: 'Display Picture',
+      description: 'Make you Display Picture Stunning',
+      icon: User,
+      color: 'from-green-500 to-blue-400',
+      apiEndpoint: '/api/dp',
     },
     {
       id: 'anime' as EditMode,
